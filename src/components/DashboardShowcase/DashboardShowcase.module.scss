@@ -1,0 +1,283 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.dashboard {
+  @include section-padding($space-24, $space-16);
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__icon-tile {
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-xl;
+    @include flex-center;
+    margin-bottom: $space-6;
+    color: $color-accent-emerald;
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(16, 185, 129, 0.2),
+      rgba(12, 13, 16, 0.96) 72%
+    );
+    box-shadow: $shadow-glow-emerald;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 4.2vw, #{$font-size-4xl});
+    font-weight: 600;
+    line-height: $line-height-snug;
+    letter-spacing: -0.03em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    max-width: 610px;
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+    margin-bottom: $space-10;
+  }
+
+  &__tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-4;
+    margin-bottom: $space-6;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__tab-card {
+    padding: $space-5;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border-subtle;
+    background-color: $color-bg-elevated;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    cursor: pointer;
+    transition: border-color $transition-fast, background-color $transition-fast;
+
+    &:hover {
+      border-color: $color-border-default;
+    }
+
+    &--active {
+      border-color: rgba(16, 185, 129, 0.42);
+      background: radial-gradient(
+        circle at 50% 0%,
+        rgba(16, 185, 129, 0.12),
+        rgba(8, 10, 12, 0.98) 80%
+      );
+    }
+  }
+
+  &__tab-title {
+    font-family: $font-display;
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__tab-desc {
+    font-size: $font-size-xs;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+  }
+
+  &__panel {
+    width: 100%;
+    @include card-surface($radius-xl);
+    background-color: #060709;
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    text-align: left;
+    overflow: hidden;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__sidebar {
+    padding: $space-5 $space-4;
+    border-right: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.015);
+
+    @include tablet-down {
+      border-right: none;
+      border-bottom: 1px solid $color-border-subtle;
+    }
+  }
+
+  &__workspace {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    margin-bottom: $space-6;
+
+    @include tablet-down {
+      margin-bottom: $space-3;
+    }
+  }
+
+  &__workspace-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $color-accent-emerald;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @include tablet-down {
+      flex-direction: row;
+      overflow-x: auto;
+      @include hide-scrollbar;
+    }
+  }
+
+  &__nav-item {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    white-space: nowrap;
+
+    &--active {
+      background-color: rgba(255, 255, 255, 0.07);
+      color: $color-text-primary;
+    }
+  }
+
+  &__content {
+    padding: $space-6;
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+
+    @include mobile {
+      padding: $space-4;
+    }
+  }
+
+  &__kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-4;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__kpi {
+    padding: $space-4;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__kpi-label {
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+  }
+
+  &__kpi-val {
+    font-family: $font-display;
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__chart-box {
+    padding: $space-4;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  &__chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    margin-bottom: $space-3;
+  }
+
+  &__chart-badge {
+    padding: 2px 8px;
+    border-radius: $radius-pill;
+    background-color: $color-accent-emerald-bg;
+    color: $color-accent-emerald;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+  }
+
+  &__svg {
+    width: 100%;
+    height: 130px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__list-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+    font-size: $font-size-xs;
+  }
+
+  &__mono {
+    font-family: $font-mono;
+    color: $color-text-primary;
+  }
+
+  &__ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: $color-accent-emerald;
+    font-family: $font-mono;
+  }
+
+  &__muted {
+    color: $color-text-muted;
+  }
+}

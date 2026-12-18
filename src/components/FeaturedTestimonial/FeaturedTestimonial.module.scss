@@ -1,0 +1,76 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.featured-quote {
+  @include section-padding($space-20, $space-12);
+
+  &__inner {
+    @include container;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    @include flex-center;
+    margin-bottom: $space-8;
+    border: 1px solid $color-border-default;
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 255, 255, 0.14),
+      rgba(10, 11, 14, 0.96) 72%
+    );
+    color: $color-text-primary;
+    box-shadow: 0 0 40px -10px rgba(255, 255, 255, 0.25);
+  }
+
+  &__text {
+    font-family: $font-display;
+    font-size: clamp(1.4rem, 2.8vw, #{$font-size-2xl});
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-8;
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid $color-border-default;
+    background: linear-gradient(135deg, #27272a, #09090b);
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+    @include flex-center;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__name {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__role {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
