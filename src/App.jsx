@@ -12,6 +12,7 @@ import { DeliverabilityGrid } from './components/DeliverabilityGrid';
 import { FeaturedTestimonial } from './components/FeaturedTestimonial';
 import { DashboardShowcase } from './components/DashboardShowcase';
 import { TestimonialsMarquee } from './components/TestimonialsMarquee';
+import { PricingSection } from './components/PricingSection';
 import { FinalCta } from './components/FinalCta';
 import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
@@ -35,6 +36,7 @@ function App() {
         <FeaturedTestimonial />
         <DashboardShowcase />
         <TestimonialsMarquee />
+        <PricingSection onOpenAuth={setAuthMode} />
         <FinalCta onOpenAuth={setAuthMode} />
       </main>
       <Footer />

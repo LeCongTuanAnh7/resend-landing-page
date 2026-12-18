@@ -1,0 +1,170 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.pricing {
+  @include section-padding($space-24, $space-16);
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 4.2vw, #{$font-size-4xl});
+    font-weight: 600;
+    line-height: $line-height-snug;
+    letter-spacing: -0.03em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    max-width: 520px;
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+    margin-bottom: $space-8;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: $radius-pill;
+    border: 1px solid $color-border-default;
+    background-color: rgba(255, 255, 255, 0.03);
+    margin-bottom: $space-12;
+  }
+
+  &__toggle-btn {
+    padding: 6px $space-4;
+    border-radius: $radius-pill;
+    border: none;
+    background: transparent;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &--active {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: $color-text-primary;
+    }
+  }
+
+  &__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-6;
+    text-align: left;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    @include card-surface($radius-xl);
+    padding: $space-8 $space-6;
+    display: flex;
+    flex-direction: column;
+
+    @include mobile {
+      padding: $space-6 $space-5;
+    }
+
+    &--featured {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: radial-gradient(
+        circle at 50% 0%,
+        rgba(16, 185, 129, 0.12),
+        rgba(8, 10, 12, 0.98) 72%
+      );
+    }
+  }
+
+  &__card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-4;
+  }
+
+  &__plan-name {
+    font-family: $font-display;
+    font-size: $font-size-xl;
+    font-weight: 600;
+  }
+
+  &__badge {
+    padding: 3px 10px;
+    border-radius: $radius-pill;
+    background-color: $color-accent-emerald-bg;
+    color: $color-accent-emerald;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: $space-2;
+    margin-bottom: $space-3;
+  }
+
+  &__amount {
+    font-family: $font-display;
+    font-size: $font-size-3xl;
+    font-weight: 700;
+  }
+
+  &__period {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__plan-desc {
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+    margin-bottom: $space-6;
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-bottom: $space-8;
+  }
+
+  &__feature-item {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  &__check {
+    color: $color-accent-emerald;
+    flex-shrink: 0;
+  }
+
+  &__cta {
+    @include glass-button;
+    margin-top: auto;
+    width: 100%;
+
+    &--featured {
+      background: rgba(255, 255, 255, 0.94);
+      color: $color-text-inverse;
+      border-color: transparent;
+    }
+  }
+}

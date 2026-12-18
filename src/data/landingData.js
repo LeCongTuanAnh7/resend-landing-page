@@ -52,7 +52,7 @@ export const NAV_ITEMS = [
   },
   {
     label: 'Pricing',
-    href: '#final-cta',
+    href: '#pricing',
     dropdown: null,
   },
 ];
