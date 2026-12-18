@@ -8,6 +8,12 @@ import { McpSection } from './components/McpSection';
 import { VisualEditor } from './components/VisualEditor';
 import { GoBeyondEditing } from './components/GoBeyondEditing';
 import { ReactEmailSection } from './components/ReactEmailSection';
+import { DeliverabilityGrid } from './components/DeliverabilityGrid';
+import { FeaturedTestimonial } from './components/FeaturedTestimonial';
+import { DashboardShowcase } from './components/DashboardShowcase';
+import { TestimonialsMarquee } from './components/TestimonialsMarquee';
+import { FinalCta } from './components/FinalCta';
+import { Footer } from './components/Footer';
 import { AuthModal } from './components/AuthModal';
 
 function App() {
@@ -25,7 +31,13 @@ function App() {
         <VisualEditor />
         <GoBeyondEditing />
         <ReactEmailSection onOpenAuth={setAuthMode} />
+        <DeliverabilityGrid />
+        <FeaturedTestimonial />
+        <DashboardShowcase />
+        <TestimonialsMarquee />
+        <FinalCta onOpenAuth={setAuthMode} />
       </main>
+      <Footer />
       <AuthModal
         mode={authMode}
         onClose={() => setAuthMode(null)}

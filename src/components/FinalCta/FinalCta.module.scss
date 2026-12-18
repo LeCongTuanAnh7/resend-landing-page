@@ -1,0 +1,68 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.final-cta {
+  position: relative;
+  overflow: hidden;
+  padding-top: $space-24;
+  padding-bottom: $space-8;
+
+  @include tablet-down {
+    padding-top: $space-16;
+  }
+
+  &__glow {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 620px;
+    max-width: 90%;
+    height: 260px;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(0, 0, 0, 0) 72%
+    );
+    filter: blur(36px);
+    pointer-events: none;
+  }
+
+  &__inner {
+    @include container;
+    position: relative;
+    z-index: $z-base;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: $space-16;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(2.8rem, 6vw, 4.75rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-8;
+  }
+
+  &__button {
+    @include glass-button;
+  }
+
+  &__watermark {
+    font-family: $font-display;
+    font-size: clamp(4.5rem, 16vw, 13rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.035);
+    user-select: none;
+    pointer-events: none;
+    transform: translateY(14%);
+  }
+}

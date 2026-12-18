@@ -1,0 +1,133 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.testimonials {
+  @include section-padding($space-24, $space-16);
+  overflow: hidden;
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: $space-12;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 4.2vw, #{$font-size-4xl});
+    font-weight: 600;
+    line-height: $line-height-snug;
+    letter-spacing: -0.03em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    max-width: 620px;
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+  }
+
+  &__viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+
+    &:hover .testimonials__track {
+      animation-play-state: paused;
+    }
+  }
+
+  &__track {
+    display: flex;
+    gap: $space-5;
+    width: max-content;
+    animation: marqueeScroll 48s linear infinite;
+  }
+
+  &__card {
+    width: 340px;
+    flex-shrink: 0;
+    padding: $space-6;
+    @include card-surface($radius-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: $space-5;
+
+    @include mobile {
+      width: 286px;
+      padding: $space-5;
+    }
+  }
+
+  &__company {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: $radius-pill;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.03);
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $color-text-secondary;
+  }
+
+  &__quote {
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+    color: $color-text-primary;
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid $color-border-default;
+    background-color: #14161a;
+    font-size: 0.72rem;
+    font-weight: 600;
+    @include flex-center;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__role {
+    font-size: 0.72rem;
+    color: $color-text-muted;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
