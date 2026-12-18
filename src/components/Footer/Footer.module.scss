@@ -37,7 +37,12 @@
     grid-template-columns: 260px 1fr;
     gap: $space-12;
 
-    @include tablet-down {
+    @include tablet {
+      grid-template-columns: 240px 1fr;
+      gap: $space-8;
+    }
+
+    @include mobile {
       grid-template-columns: 1fr;
       gap: $space-10;
     }
@@ -108,7 +113,7 @@
     gap: $space-8 $space-6;
 
     @include tablet {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
 
     @include mobile {

@@ -55,7 +55,7 @@
     margin-bottom: $space-10;
 
     @include tablet {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
 
     @include mobile {
@@ -69,6 +69,12 @@
     min-height: 44px;
     color: $color-text-muted;
     transition: color $transition-fast, transform $transition-fast;
+
+    @include mobile {
+      &:nth-child(n + 7) {
+        display: none;
+      }
+    }
 
     &:hover {
       color: $color-text-primary;
