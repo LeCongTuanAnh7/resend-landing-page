@@ -5,16 +5,19 @@
   position: relative;
   @include section-padding($space-16, $space-12);
 
-  &__divider {
+  &__arch {
     position: relative;
-    height: 1px;
-    max-width: 920px;
-    margin: 0 auto $space-16;
-    background: linear-gradient(
+    height: 42px;
+    max-width: 1120px;
+    margin: 0 auto $space-8;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px 28px 0 0;
+    mask-image: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.16) 50%,
-      rgba(255, 255, 255, 0) 100%
+      transparent 0%,
+      #000 18%,
+      #000 82%,
+      transparent 100%
     );
 
     &::after {
@@ -23,9 +26,9 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 420px;
+      width: 440px;
       max-width: 90%;
-      height: 100px;
+      height: 110px;
       background: $gradient-spotlight;
       pointer-events: none;
     }
@@ -67,7 +70,7 @@
   &__item {
     @include flex-center;
     min-height: 44px;
-    color: $color-text-muted;
+    color: rgba(255, 255, 255, 0.9);
     transition: color $transition-fast, transform $transition-fast;
 
     @include mobile {
@@ -90,13 +93,27 @@
     font-size: $font-size-base;
     font-weight: 600;
     letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  &__caps {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  &__caps-wide {
+    font-family: $font-display;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   &__wordmark-bold {
     font-family: $font-display;
-    font-size: $font-size-2xl;
-    font-weight: 700;
-    letter-spacing: -0.05em;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.06em;
   }
 
   &__cta {

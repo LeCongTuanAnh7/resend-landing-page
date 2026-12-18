@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { ChevronRight, Send, Sparkles } from 'lucide-react';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  FlaskConical,
+  MousePointerClick,
+  Eye,
+  Sparkles,
+} from 'lucide-react';
 import {
   INITIAL_TEST_LOGS,
   INITIAL_WEBHOOK_EVENTS,
@@ -7,14 +16,32 @@ import {
 } from '../../data/landingData';
 import styles from './DeveloperExperience.module.scss';
 
+function EventIcon({ variant }) {
+  switch (variant) {
+    case 'emerald':
+      return <CheckCircle2 size={15} />;
+    case 'crimson':
+    case 'amber':
+      return <AlertTriangle size={15} />;
+    case 'sky':
+      return <Eye size={15} />;
+    case 'violet':
+      return <MousePointerClick size={15} />;
+    default:
+      return <CheckCircle2 size={15} />;
+  }
+}
+
 export function DeveloperExperience() {
   const [selectedTestId, setSelectedTestId] = useState('delivered');
   const [logs, setLogs] = useState(INITIAL_TEST_LOGS);
   const [webhooks, setWebhooks] = useState(INITIAL_WEBHOOK_EVENTS);
 
+  const selectedScenario =
+    TEST_MODE_OPTIONS.find((item) => item.id === selectedTestId) ||
+    TEST_MODE_OPTIONS[0];
+
   const handleSendTest = () => {
-    const scenario = TEST_MODE_OPTIONS.find((item) => item.id === selectedTestId);
-    if (!scenario) return;
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
@@ -23,11 +50,11 @@ export function DeveloperExperience() {
 
     setLogs((prev) => [
       {
-        id: `re_${rand}_${hh}${mm}`,
-        status: scenario.status,
-        variant: scenario.variant,
-        code: scenario.code,
-        to: scenario.address,
+        id: `re_${rand}_${hh}${mm}_4d7a`,
+        status: selectedScenario.status,
+        variant: selectedScenario.variant,
+        code: selectedScenario.code,
+        to: selectedScenario.address,
         time: `${hh}:${mm}:${ss}`,
       },
       ...prev.slice(0, 4),
@@ -39,8 +66,8 @@ export function DeveloperExperience() {
       {
         event: 'Delivered',
         variant: 'emerald',
-        to: 'alex@vercel.com',
-        subject: 'Deployment succeeded',
+        to: 'olivia@gmail.com',
+        subject: 'Hello world',
         client: 'Gmail',
         os: 'macOS',
       },
@@ -70,10 +97,10 @@ export function DeveloperExperience() {
     setWebhooks((prev) => [
       {
         id: Date.now(),
-        time: `Today ${hh}:${mm}:${ss}`,
+        time: `Dec 18 ${hh}:${mm}:${ss}`,
         ...next,
       },
-      ...prev.slice(0, 4),
+      ...prev.slice(0, 3),
     ]);
   };
 
@@ -89,14 +116,22 @@ export function DeveloperExperience() {
           <p className={styles['dx__subtitle']}>
             We are a team of engineers who love building tools for other
             engineers. Our goal is to create the email platform we&apos;ve
-            always wished we had — one that just works.
+            always wished we had — one that <em>just works.</em>
           </p>
         </div>
 
         <div className={styles['dx__grid']}>
           <article className={styles['dx__card']}>
             <div className={styles['dx__preview']}>
-              <div className={styles['dx__controls']}>
+              <div className={styles['dx__pill-bar']}>
+                <span
+                  className={`${styles['dx__pill']} ${
+                    styles[`dx__pill--${selectedScenario.variant}`]
+                  }`}
+                >
+                  {selectedScenario.status}
+                </span>
+
                 <select
                   aria-label="Select test mode"
                   value={selectedTestId}
@@ -105,16 +140,17 @@ export function DeveloperExperience() {
                 >
                   {TEST_MODE_OPTIONS.map((opt) => (
                     <option key={opt.id} value={opt.id}>
-                      {opt.label}
+                      {opt.address}
                     </option>
                   ))}
                 </select>
+
                 <button
                   type="button"
                   onClick={handleSendTest}
                   className={styles['dx__send-btn']}
                 >
-                  <Send size={13} />
+                  <FlaskConical size={13} />
                   <span>Send</span>
                 </button>
               </div>
@@ -122,17 +158,9 @@ export function DeveloperExperience() {
               <div className={styles['dx__logs']}>
                 {logs.map((entry) => (
                   <div key={entry.id} className={styles['dx__log-row']}>
-                    <span
-                      className={`${styles['dx__pill']} ${
-                        styles[`dx__pill--${entry.variant}`]
-                      }`}
-                    >
-                      {entry.status}
-                    </span>
                     <span className={styles['dx__log-code']}>
                       {entry.code}: &#123; &quot;id&quot;: &quot;{entry.id}&quot; &#125;
                     </span>
-                    <span className={styles['dx__log-time']}>{entry.time}</span>
                   </div>
                 ))}
               </div>
@@ -155,7 +183,7 @@ export function DeveloperExperience() {
             <div className={styles['dx__preview']}>
               <div className={styles['dx__webhook-bar']}>
                 <span className={styles['dx__webhook-heading']}>
-                  Live Webhook Stream
+                  Event timeline
                 </span>
                 <button
                   type="button"
@@ -169,29 +197,48 @@ export function DeveloperExperience() {
 
               <div className={styles['dx__timeline']}>
                 {webhooks.map((item) => (
-                  <div key={item.id} className={styles['dx__event-card']}>
-                    <div className={styles['dx__event-top']}>
+                  <div key={item.id} className={styles['dx__timeline-row']}>
+                    <div className={styles['dx__timeline-rail']}>
                       <span
-                        className={`${styles['dx__pill']} ${
-                          styles[`dx__pill--${item.variant}`]
+                        className={`${styles['dx__node']} ${
+                          styles[`dx__node--${item.variant}`]
                         }`}
                       >
-                        {item.event}
+                        <EventIcon variant={item.variant} />
                       </span>
-                      <span className={styles['dx__event-time']}>
-                        {item.time}
-                      </span>
+                      <span className={styles['dx__connector']} />
                     </div>
-                    <div className={styles['dx__event-meta']}>
-                      <span className={styles['dx__chip']}>{item.to}</span>
-                      <span className={styles['dx__event-subject']}>
-                        {item.subject}
-                      </span>
-                    </div>
-                    <div className={styles['dx__event-device']}>
-                      <span>{item.client}</span>
-                      <span>·</span>
-                      <span>{item.os}</span>
+
+                    <div className={styles['dx__event-card']}>
+                      <div className={styles['dx__event-top']}>
+                        <span
+                          className={`${styles['dx__pill']} ${
+                            styles[`dx__pill--${item.variant}`]
+                          }`}
+                        >
+                          {item.event}
+                        </span>
+                        <span className={styles['dx__event-time']}>
+                          <Clock size={12} />
+                          <span>{item.time}</span>
+                        </span>
+                      </div>
+
+                      <div className={styles['dx__event-line']}>
+                        <span>to</span>
+                        <span className={styles['dx__chip']}>{item.to}</span>
+                        <span>with subject</span>
+                        <span className={styles['dx__chip']}>
+                          {item.subject}
+                        </span>
+                      </div>
+
+                      <div className={styles['dx__event-line']}>
+                        <span>on agent</span>
+                        <span className={styles['dx__chip']}>{item.client}</span>
+                        <span>running on</span>
+                        <span className={styles['dx__chip']}>{item.os}</span>
+                      </div>
                     </div>
                   </div>
                 ))}

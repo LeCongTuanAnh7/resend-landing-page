@@ -13,19 +13,21 @@
   }
 
   &__icon-tile {
-    width: 64px;
-    height: 64px;
-    border-radius: $radius-xl;
+    width: 104px;
+    height: 104px;
+    border-radius: 26px;
     @include flex-center;
-    margin-bottom: $space-6;
+    margin-bottom: $space-8;
     color: $color-accent-sky;
-    border: 1px solid rgba(56, 189, 248, 0.34);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     background: radial-gradient(
-      circle at 50% 0%,
-      rgba(56, 189, 248, 0.2),
-      rgba(12, 13, 16, 0.96) 72%
+      circle at 50% 100%,
+      rgba(56, 189, 248, 0.24),
+      rgba(14, 16, 20, 0.98) 64%
     );
-    box-shadow: $shadow-glow-sky;
+    box-shadow:
+      0 20px 50px -15px rgba(56, 189, 248, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
 
   &__title {
@@ -85,7 +87,7 @@
     text-align: left;
     overflow: hidden;
     @include card-surface($radius-xl);
-    background-color: $color-bg-code;
+    background-color: #030406;
   }
 
   &__ide-bar {
@@ -95,19 +97,30 @@
     gap: $space-4;
     padding: $space-3 $space-4;
     border-bottom: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 255, 255, 0.015);
   }
 
   &__dots {
     display: flex;
-    gap: 6px;
+    gap: 7px;
 
     span {
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.16);
     }
+  }
+
+  &__dot-red {
+    background-color: #ff5f56;
+  }
+
+  &__dot-yellow {
+    background-color: #ffbd2e;
+  }
+
+  &__dot-green {
+    background-color: #27c93f;
   }
 
   &__ide-title {
@@ -152,8 +165,8 @@
 
   &__panes {
     display: grid;
-    grid-template-columns: 190px 1.15fr 1fr;
-    min-height: 410px;
+    grid-template-columns: 196px 1.15fr 1fr;
+    min-height: 430px;
 
     @include tablet-down {
       grid-template-columns: 1fr;
@@ -163,7 +176,7 @@
   &__sidebar {
     padding: $space-4 $space-3;
     border-right: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.015);
+    background-color: rgba(255, 255, 255, 0.01);
 
     @include tablet-down {
       border-right: none;
@@ -171,19 +184,10 @@
     }
   }
 
-  &__sidebar-label {
-    display: block;
-    font-family: $font-mono;
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: $color-text-dim;
-    padding: 0 $space-2 $space-3;
-  }
-
   &__file-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 
     @include tablet-down {
       flex-direction: row;
@@ -213,16 +217,33 @@
     }
 
     &--active {
-      background-color: rgba(56, 189, 248, 0.12);
+      background-color: rgba(56, 189, 248, 0.1);
       color: $color-accent-sky;
+
+      .react-email__ts-badge {
+        background-color: #0284c7;
+        color: #ffffff;
+      }
     }
+  }
+
+  &__ts-badge {
+    width: 17px;
+    height: 17px;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.14);
+    color: $color-text-secondary;
+    font-size: 0.58rem;
+    font-weight: 700;
+    @include flex-center;
+    flex-shrink: 0;
   }
 
   &__code-pane {
     padding: $space-4;
     border-right: 1px solid $color-border-subtle;
     overflow-x: auto;
-    max-height: 430px;
+    max-height: 440px;
 
     @include tablet-down {
       border-right: none;
@@ -253,7 +274,11 @@
 
   &__preview-pane {
     padding: $space-6;
-    background-color: #050507;
+    background: radial-gradient(
+      70% 45% at 50% 0%,
+      rgba(0, 163, 255, 0.12) 0%,
+      #020305 70%
+    );
     @include flex-center;
   }
 
@@ -266,7 +291,8 @@
     color: #09090b;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: $space-3;
     transition: max-width $transition-base, background-color $transition-base,
       color $transition-base;
@@ -277,18 +303,33 @@
     }
 
     &--dark {
-      background-color: #111318;
+      background-color: transparent;
       color: #f4f4f5;
-      border: 1px solid $color-border-default;
+      border: none;
     }
   }
 
-  &__email-brand {
-    font-family: $font-mono;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: $color-accent-blue;
+  &__orb {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 35%,
+      #38bdf8 0%,
+      #00a3ff 55%,
+      #0284c7 100%
+    );
+    box-shadow: 0 0 36px -4px rgba(0, 163, 255, 0.55);
+    @include flex-center;
+    margin-bottom: $space-2;
+  }
+
+  &__orb-core {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
   }
 
   &__email-heading {
@@ -299,14 +340,16 @@
   }
 
   &__email-text {
+    width: 100%;
+    text-align: left;
     font-size: $font-size-xs;
-    line-height: 1.6;
-    opacity: 0.82;
+    line-height: 1.65;
+    opacity: 0.84;
   }
 
   &__email-cta {
-    margin-top: $space-2;
-    padding: $space-2 $space-4;
+    margin-top: $space-3;
+    padding: 10px $space-6;
     border: none;
     border-radius: $radius-md;
     background-color: $color-accent-blue;
@@ -317,11 +360,11 @@
   }
 
   &__email-foot {
-    margin-top: $space-2;
+    margin-top: $space-3;
     padding-top: $space-3;
     width: 100%;
     border-top: 1px solid rgba(128, 128, 128, 0.22);
     font-size: 0.7rem;
-    opacity: 0.65;
+    opacity: 0.6;
   }
 }

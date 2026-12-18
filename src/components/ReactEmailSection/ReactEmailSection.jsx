@@ -2,19 +2,19 @@ import React, { useState } from 'react';
 import {
   Atom,
   ChevronRight,
-  FileCode2,
   Monitor,
   Moon,
   Smartphone,
   Sun,
 } from 'lucide-react';
 import { REACT_EMAIL_FILES } from '../../data/landingData';
+import { highlightCodeLine } from '../../utils/syntaxHighlight';
 import styles from './ReactEmailSection.module.scss';
 
 export function ReactEmailSection({ onOpenAuth }) {
   const [activeFileId, setActiveFileId] = useState(REACT_EMAIL_FILES[0].id);
   const [viewMode, setViewMode] = useState('desktop');
-  const [themeMode, setThemeMode] = useState('light');
+  const [themeMode, setThemeMode] = useState('dark');
 
   const activeFile =
     REACT_EMAIL_FILES.find((f) => f.id === activeFileId) || REACT_EMAIL_FILES[0];
@@ -24,7 +24,7 @@ export function ReactEmailSection({ onOpenAuth }) {
     <section id="react-email" className={styles['react-email']}>
       <div className={styles['react-email__inner']}>
         <div className={styles['react-email__icon-tile']} aria-hidden="true">
-          <Atom size={28} />
+          <Atom size={36} strokeWidth={1.5} />
         </div>
 
         <h2 className={styles['react-email__title']}>
@@ -54,13 +54,13 @@ export function ReactEmailSection({ onOpenAuth }) {
         <div className={styles['react-email__ide']}>
           <div className={styles['react-email__ide-bar']}>
             <div className={styles['react-email__dots']} aria-hidden="true">
-              <span />
-              <span />
-              <span />
+              <span className={styles['react-email__dot-red']} />
+              <span className={styles['react-email__dot-yellow']} />
+              <span className={styles['react-email__dot-green']} />
             </div>
 
             <span className={styles['react-email__ide-title']}>
-              react-email — {activeFile.label}
+              {activeFile.label}
             </span>
 
             <div className={styles['react-email__switches']}>
@@ -94,18 +94,6 @@ export function ReactEmailSection({ onOpenAuth }) {
               <div className={styles['react-email__switch-group']}>
                 <button
                   type="button"
-                  aria-label="Light preview"
-                  onClick={() => setThemeMode('light')}
-                  className={`${styles['react-email__switch-btn']} ${
-                    themeMode === 'light'
-                      ? styles['react-email__switch-btn--active']
-                      : ''
-                  }`}
-                >
-                  <Sun size={14} />
-                </button>
-                <button
-                  type="button"
                   aria-label="Dark preview"
                   onClick={() => setThemeMode('dark')}
                   className={`${styles['react-email__switch-btn']} ${
@@ -116,15 +104,24 @@ export function ReactEmailSection({ onOpenAuth }) {
                 >
                   <Moon size={14} />
                 </button>
+                <button
+                  type="button"
+                  aria-label="Light preview"
+                  onClick={() => setThemeMode('light')}
+                  className={`${styles['react-email__switch-btn']} ${
+                    themeMode === 'light'
+                      ? styles['react-email__switch-btn--active']
+                      : ''
+                  }`}
+                >
+                  <Sun size={14} />
+                </button>
               </div>
             </div>
           </div>
 
           <div className={styles['react-email__panes']}>
             <aside className={styles['react-email__sidebar']}>
-              <span className={styles['react-email__sidebar-label']}>
-                TEMPLATES
-              </span>
               <ul className={styles['react-email__file-list']}>
                 {REACT_EMAIL_FILES.map((file) => {
                   const isActive = file.id === activeFile.id;
@@ -137,7 +134,9 @@ export function ReactEmailSection({ onOpenAuth }) {
                           isActive ? styles['react-email__file-btn--active'] : ''
                         }`}
                       >
-                        <FileCode2 size={14} />
+                        <span className={styles['react-email__ts-badge']}>
+                          TS
+                        </span>
                         <span>{file.label}</span>
                       </button>
                     </li>
@@ -154,7 +153,7 @@ export function ReactEmailSection({ onOpenAuth }) {
                       <span className={styles['react-email__line-num']}>
                         {idx + 1}
                       </span>
-                      <span>{line || ' '}</span>
+                      <span>{highlightCodeLine(line)}</span>
                     </span>
                   ))}
                 </code>
@@ -173,9 +172,9 @@ export function ReactEmailSection({ onOpenAuth }) {
                     : ''
                 }`}
               >
-                <span className={styles['react-email__email-brand']}>
-                  {activeFile.preview.brand}
-                </span>
+                <div className={styles['react-email__orb']} aria-hidden="true">
+                  <span className={styles['react-email__orb-core']} />
+                </div>
                 <h3 className={styles['react-email__email-heading']}>
                   {activeFile.preview.heading}
                 </h3>

@@ -4,16 +4,17 @@ import styles from './FeaturedTestimonial.module.scss';
 export function FeaturedTestimonial() {
   return (
     <section className={styles['featured-quote']}>
+      <div className={styles['featured-quote__glow']} aria-hidden="true" />
       <div className={styles['featured-quote__inner']}>
         <div className={styles['featured-quote__badge']} aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <polygon points="12,3 22,20 2,20" />
           </svg>
         </div>
 
         <blockquote className={styles['featured-quote__text']}>
-          &ldquo;Resend is transforming email for developers. Simple interface,
-          easy integrations, handy templates. What else could we ask for.&rdquo;
+          Resend is transforming email for developers. Simple interface, easy
+          integrations, handy templates. What else could we ask for.
         </blockquote>
 
         <div className={styles['featured-quote__author']}>

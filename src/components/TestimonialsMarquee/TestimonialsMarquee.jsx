@@ -2,6 +2,19 @@ import React from 'react';
 import { TESTIMONIALS_MARQUEE } from '../../data/landingData';
 import styles from './TestimonialsMarquee.module.scss';
 
+const COMPANY_COLORS = [
+  '#84cc16',
+  '#10b981',
+  '#38bdf8',
+  '#f472b6',
+  '#ef4444',
+  '#f59e0b',
+  '#06b6d4',
+  '#a78bfa',
+  '#22c55e',
+  '#eab308',
+];
+
 export function TestimonialsMarquee() {
   const loopItems = [...TESTIMONIALS_MARQUEE, ...TESTIMONIALS_MARQUEE];
 
@@ -18,32 +31,41 @@ export function TestimonialsMarquee() {
 
       <div className={styles['testimonials__viewport']}>
         <div className={styles['testimonials__track']}>
-          {loopItems.map((item, idx) => (
-            <article
-              key={`${item.company}-${idx}`}
-              className={styles['testimonials__card']}
-            >
-              <span className={styles['testimonials__company']}>
-                {item.company}
-              </span>
-              <p className={styles['testimonials__quote']}>
-                &ldquo;{item.quote}&rdquo;
-              </p>
-              <div className={styles['testimonials__author']}>
-                <span className={styles['testimonials__avatar']}>
-                  {item.initials}
-                </span>
-                <div className={styles['testimonials__meta']}>
-                  <span className={styles['testimonials__name']}>
-                    {item.author}
-                  </span>
-                  <span className={styles['testimonials__role']}>
-                    {item.role}
-                  </span>
+          {loopItems.map((item, idx) => {
+            const accent = COMPANY_COLORS[idx % COMPANY_COLORS.length];
+            return (
+              <article
+                key={`${item.company}-${idx}`}
+                className={styles['testimonials__card']}
+              >
+                <p className={styles['testimonials__quote']}>
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+                <div className={styles['testimonials__author']}>
+                  <div className={styles['testimonials__avatars']}>
+                    <span
+                      className={styles['testimonials__company-dot']}
+                      style={{ backgroundColor: accent }}
+                      aria-hidden="true"
+                    >
+                      {item.company.slice(0, 1)}
+                    </span>
+                    <span className={styles['testimonials__avatar']}>
+                      {item.initials}
+                    </span>
+                  </div>
+                  <div className={styles['testimonials__meta']}>
+                    <span className={styles['testimonials__name']}>
+                      {item.author}
+                    </span>
+                    <span className={styles['testimonials__role']}>
+                      {item.role}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

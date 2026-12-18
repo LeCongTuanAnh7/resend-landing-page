@@ -22,7 +22,7 @@
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: $space-8 $space-6;
+    gap: $space-10 $space-8;
 
     @include tablet {
       grid-template-columns: repeat(2, 1fr);
@@ -30,36 +30,20 @@
 
     @include mobile {
       grid-template-columns: 1fr;
-      gap: $space-6;
+      gap: $space-8;
     }
   }
 
   &__card {
-    padding: $space-5;
-    border-radius: $radius-lg;
-    border: 1px solid $color-border-subtle;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.025) 0%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    transition: border-color $transition-fast, background-color $transition-fast;
-
-    &:hover {
-      border-color: $color-border-default;
-      background-color: rgba(255, 255, 255, 0.02);
-    }
+    padding: 0;
+    border: none;
+    background: transparent;
   }
 
   &__icon {
-    width: 34px;
-    height: 34px;
-    border-radius: $radius-md;
-    border: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.03);
-    color: $color-text-primary;
-    @include flex-center;
+    color: $color-text-secondary;
     margin-bottom: $space-4;
+    display: inline-flex;
   }
 
   &__card-title {
@@ -79,9 +63,9 @@
   &__term {
     color: $color-text-primary;
     text-decoration: underline;
-    text-decoration-style: dotted;
+    text-decoration-style: solid;
     text-underline-offset: 3px;
-    text-decoration-color: $color-text-muted;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
     cursor: help;
   }
 }
