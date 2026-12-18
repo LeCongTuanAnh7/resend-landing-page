@@ -16,16 +16,34 @@
     position: absolute;
     top: -180px;
     right: -120px;
-    width: 900px;
-    height: 760px;
+    width: 960px;
+    height: 780px;
     background: conic-gradient(
       from 215deg at 78% 15%,
       rgba(255, 255, 255, 0) 0deg,
-      rgba(255, 255, 255, 0.08) 28deg,
-      rgba(161, 161, 170, 0.03) 56deg,
+      rgba(255, 255, 255, 0.09) 28deg,
+      rgba(161, 161, 170, 0.035) 56deg,
       rgba(255, 255, 255, 0) 100deg
     );
     filter: blur(44px);
+    pointer-events: none;
+  }
+
+  &__slash {
+    position: absolute;
+    top: 38%;
+    left: -10%;
+    width: 120%;
+    height: 180px;
+    transform: rotate(-11deg);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.045) 45%,
+      rgba(255, 255, 255, 0.075) 75%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    filter: blur(32px);
     pointer-events: none;
   }
 
@@ -48,11 +66,11 @@
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
-    gap: $space-12;
+    gap: $space-10;
 
     @include tablet-down {
       grid-template-columns: 1fr;
-      gap: $space-10;
+      gap: $space-8;
       text-align: center;
     }
   }
@@ -67,46 +85,18 @@
     }
   }
 
-  &__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: $space-2;
-    padding: 5px $space-3;
-    margin-bottom: $space-6;
-    border-radius: $radius-pill;
-    border: 1px solid $color-border-default;
-    background: rgba(255, 255, 255, 0.04);
-    font-size: $font-size-xs;
-    font-weight: 500;
-    color: $color-text-secondary;
-    transition: border-color $transition-fast, color $transition-fast;
-
-    &:hover {
-      border-color: $color-border-strong;
-      color: $color-text-primary;
-    }
-  }
-
-  &__badge-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: $radius-pill;
-    background-color: $color-accent-emerald;
-    box-shadow: 0 0 8px $color-accent-emerald;
-  }
-
   &__title {
     font-family: $font-serif;
-    font-size: clamp(3.35rem, 6.2vw, #{$font-size-hero});
+    font-size: clamp(3.4rem, 6.6vw, #{$font-size-hero});
     font-weight: 400;
-    line-height: $line-height-tight;
-    letter-spacing: -0.02em;
+    line-height: 1;
+    letter-spacing: -0.025em;
     @include text-gradient($gradient-heading);
     margin-bottom: $space-6;
   }
 
   &__subtitle {
-    max-width: 500px;
+    max-width: 520px;
     font-size: $font-size-lg;
     line-height: $line-height-relaxed;
     color: $color-text-secondary;
@@ -114,6 +104,10 @@
 
     @include mobile {
       font-size: $font-size-base;
+
+      br {
+        display: none;
+      }
     }
   }
 
@@ -130,6 +124,9 @@
 
   &__primary-btn {
     @include glass-button;
+    height: 48px;
+    padding: 0 $space-6;
+    border-radius: $radius-lg;
   }
 
   &__secondary-btn {
@@ -137,9 +134,9 @@
     align-items: center;
     justify-content: center;
     gap: $space-2;
-    height: 46px;
+    height: 48px;
     padding: 0 $space-4;
-    border-radius: $radius-xl;
+    border-radius: $radius-lg;
     border: 1px solid transparent;
     background: transparent;
     color: $color-text-secondary;
@@ -161,32 +158,51 @@
 
   &__visual {
     position: relative;
-    height: 400px;
+    width: 100%;
+    height: 460px;
     @include flex-center;
     perspective: 1100px;
-    cursor: grab;
 
     @include tablet {
-      height: 340px;
+      height: 360px;
     }
 
     @include mobile {
-      height: 290px;
+      height: 300px;
+    }
+  }
+
+  &__cube-canvas {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
     }
   }
 
   &__cube-glow {
     position: absolute;
-    width: 300px;
-    height: 300px;
+    width: 340px;
+    height: 340px;
     border-radius: $radius-pill;
     background: radial-gradient(
       circle,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(56, 189, 248, 0.06) 40%,
-      rgba(0, 0, 0, 0) 70%
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(148, 163, 184, 0.06) 44%,
+      rgba(0, 0, 0, 0) 72%
     );
-    filter: blur(28px);
+    filter: blur(32px);
     pointer-events: none;
   }
 
@@ -207,7 +223,10 @@
     width: 100%;
     height: 100%;
     transform-style: preserve-3d;
-    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &--spinning {
+      animation: cubeAutoSpin 18s linear infinite;
+    }
   }
 
   &__cube-face {
@@ -298,7 +317,7 @@
   &__cube-shadow {
     position: absolute;
     bottom: 24px;
-    width: 210px;
+    width: 220px;
     height: 36px;
     border-radius: 50%;
     background: radial-gradient(
@@ -319,5 +338,14 @@
   }
   50% {
     transform: translateY(-10px);
+  }
+}
+
+@keyframes cubeAutoSpin {
+  0% {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-24deg) rotateY(360deg);
   }
 }
