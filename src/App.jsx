@@ -1,13 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { LogoCloud } from './components/LogoCloud';
+import { AuthModal } from './components/AuthModal';
 
 function App() {
+  const [authMode, setAuthMode] = useState(null);
+
   return (
     <div className="app-shell">
+      <Navbar onOpenAuth={setAuthMode} />
       <main>
-        <section style={{ padding: '6rem 1.5rem', textAlign: 'center' }}>
-          <h1>Resend Landing Page — Scaffolding Ready</h1>
-        </section>
+        <Hero onOpenAuth={setAuthMode} />
+        <LogoCloud />
       </main>
+      <AuthModal
+        mode={authMode}
+        onClose={() => setAuthMode(null)}
+        onSwitchMode={setAuthMode}
+      />
     </div>
   );
 }

@@ -1,0 +1,238 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-navbar;
+  height: $navbar-height;
+  background-color: $color-bg-nav;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid $color-border-subtle;
+
+  &__inner {
+    @include container;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-6;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    color: $color-text-primary;
+    flex-shrink: 0;
+    @include focus-ring;
+  }
+
+  &__brand-mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__brand-text {
+    font-family: $font-display;
+    font-size: $font-size-lg;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+
+    @include tablet-down {
+      display: none;
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: $space-5;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-2 0;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__chevron {
+    opacity: 0.65;
+    transition: transform $transition-fast;
+
+    &--rotated {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 240px;
+    padding: $space-2;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border-default;
+    background-color: rgba(10, 11, 14, 0.96);
+    backdrop-filter: blur(20px);
+    box-shadow: $shadow-card;
+    z-index: $z-dropdown;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__dropdown-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  &__dropdown-title {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__dropdown-desc {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+
+    @include tablet-down {
+      display: none;
+    }
+  }
+
+  &__login-btn {
+    background: transparent;
+    border: none;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+    cursor: pointer;
+    padding: $space-2 $space-3;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__cta-btn {
+    @include glass-button;
+    height: 36px;
+    padding: 0 $space-4;
+    border-radius: $radius-pill;
+    font-size: $font-size-xs;
+  }
+
+  &__hamburger {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background: rgba(255, 255, 255, 0.04);
+    color: $color-text-primary;
+    cursor: pointer;
+
+    @include tablet-down {
+      display: inline-flex;
+    }
+  }
+
+  &__mobile-drawer {
+    display: none;
+
+    @include tablet-down {
+      display: flex;
+      flex-direction: column;
+      gap: $space-5;
+      padding: $space-5 $container-padding-desktop $space-6;
+      background-color: rgba(5, 6, 8, 0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid $color-border-default;
+    }
+
+    @include mobile {
+      padding: $space-4 $container-padding-mobile $space-5;
+    }
+  }
+
+  &__mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__mobile-item {
+    border-bottom: 1px solid $color-border-subtle;
+  }
+
+  &__mobile-link {
+    display: block;
+    padding: $space-3 0;
+    font-size: $font-size-base;
+    font-weight: 500;
+    color: $color-text-secondary;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+
+  &__mobile-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__mobile-login {
+    flex: 1;
+    height: 38px;
+    border-radius: $radius-pill;
+    border: 1px solid $color-border-default;
+    background: transparent;
+    color: $color-text-primary;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
