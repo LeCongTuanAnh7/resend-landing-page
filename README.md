@@ -1,5 +1,9 @@
 # Resend Landing Page Clone (React + Vite + SCSS Modules + BEM)
 
+## Thành viên nhóm
+- **Lê Công Tuấn Anh** — MSSV: `125000005` ([@LeCongTuanAnh7](https://github.com/LeCongTuanAnh7))
+- **Vũ Thành Uy** — MSSV: `125000680` ([@UyHiHung](https://github.com/UyHiHung))
+
 Dự án dựng lại trang landing page của **Resend (`resend.com`)** theo đúng kiến trúc quản lý cấu trúc giao diện web hiện đại:
 
 ## 1. Công nghệ & Kiến trúc (Architecture)
