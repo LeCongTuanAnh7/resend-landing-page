@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { LogoCloud } from './components/LogoCloud';
+import { IntegrateSection } from './components/IntegrateSection';
+import { DeveloperExperience } from './components/DeveloperExperience';
+import { McpSection } from './components/McpSection';
 import { AuthModal } from './components/AuthModal';
 
 function App() {
@@ -13,6 +16,9 @@ function App() {
       <main>
         <Hero onOpenAuth={setAuthMode} />
         <LogoCloud />
+        <IntegrateSection />
+        <DeveloperExperience />
+        <McpSection onOpenAuth={setAuthMode} />
       </main>
       <AuthModal
         mode={authMode}
