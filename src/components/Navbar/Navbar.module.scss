@@ -30,16 +30,11 @@
     @include focus-ring;
   }
 
-  &__brand-mark {
-    width: 20px;
-    height: 20px;
-  }
-
   &__brand-text {
     font-family: $font-display;
-    font-size: $font-size-lg;
+    font-size: 1.25rem;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
   }
 
   &__nav {
@@ -154,9 +149,9 @@
 
   &__cta-btn {
     @include glass-button;
-    height: 36px;
+    height: 38px;
     padding: 0 $space-4;
-    border-radius: $radius-pill;
+    border-radius: $radius-lg;
     font-size: $font-size-xs;
   }
 

@@ -20,19 +20,6 @@ export function Navbar({ onOpenAuth }) {
           className={styles['navbar__brand']}
           aria-label="Resend home"
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className={styles['navbar__brand-mark']}
-          >
-            <path
-              d="M4 4H14.2C17.8 4 20 6.1 20 9.2C20 11.9 18.2 13.7 15.6 14.2L20.5 20H15.8L11.5 14.5H8V20H4V4ZM8 11.2H13.6C15.1 11.2 16 10.4 16 9.2C16 7.9 15.1 7.2 13.6 7.2H8V11.2Z"
-              fill="currentColor"
-            />
-          </svg>
           <span className={styles['navbar__brand-text']}>Resend</span>
         </a>
 
@@ -103,7 +90,6 @@ export function Navbar({ onOpenAuth }) {
             onClick={() => onOpenAuth('signup')}
           >
             <span>Get started</span>
-            <ChevronRight size={14} />
           </button>
         </div>
 
