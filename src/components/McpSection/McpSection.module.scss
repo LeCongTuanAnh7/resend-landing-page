@@ -1,0 +1,317 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.mcp {
+  @include section-padding($space-24, $space-16);
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 4.2vw, #{$font-size-4xl});
+    font-weight: 600;
+    line-height: $line-height-snug;
+    letter-spacing: -0.03em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    max-width: 540px;
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+    margin-bottom: $space-8;
+  }
+
+  &__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    margin-bottom: $space-12;
+  }
+
+  &__primary-btn {
+    @include glass-button;
+  }
+
+  &__endpoint-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-3;
+    height: 46px;
+    padding: 0 $space-4;
+    border-radius: $radius-xl;
+    border: 1px solid $color-border-default;
+    background-color: $color-bg-surface;
+    color: $color-text-secondary;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    cursor: pointer;
+    transition: border-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      border-color: $color-border-strong;
+      color: $color-text-primary;
+    }
+  }
+
+  &__endpoint-text {
+    white-space: nowrap;
+  }
+
+  &__copy-done {
+    color: $color-accent-emerald;
+  }
+
+  &__windows {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-6;
+    text-align: left;
+    margin-bottom: $space-10;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__window {
+    @include card-surface($radius-xl);
+    background-color: $color-bg-code;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-3 $space-4;
+    border-bottom: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  &__window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  &__window-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+
+  &__window-heading {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  &__toggle-btn {
+    padding: 4px $space-3;
+    border-radius: $radius-sm;
+    border: none;
+    background: transparent;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &--active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: $color-text-primary;
+    }
+  }
+
+  &__terminal {
+    padding: $space-5;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+    font-size: $font-size-sm;
+  }
+
+  &__prompt-line {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-primary;
+  }
+
+  &__prompt-carrot {
+    color: $color-accent-emerald;
+  }
+
+  &__tool-call {
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.025);
+    overflow: hidden;
+  }
+
+  &__tool-header {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-3;
+    border-bottom: 1px solid $color-border-subtle;
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $color-text-secondary;
+  }
+
+  &__tool-status {
+    margin-left: auto;
+    color: $color-accent-emerald;
+  }
+
+  &__tool-json {
+    padding: $space-3;
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    line-height: 1.55;
+    color: #d4d4d8;
+    overflow-x: auto;
+  }
+
+  &__agent-reply {
+    font-size: $font-size-xs;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+
+    strong {
+      color: $color-text-primary;
+    }
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-xs;
+
+    th,
+    td {
+      padding: $space-3 $space-4;
+      text-align: left;
+      border-bottom: 1px solid $color-border-subtle;
+      white-space: nowrap;
+    }
+
+    th {
+      color: $color-text-muted;
+      font-weight: 500;
+    }
+  }
+
+  &__cell-mono {
+    font-family: $font-mono;
+    color: $color-text-primary;
+  }
+
+  &__cell-subject {
+    color: $color-text-secondary;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__cell-muted {
+    color: $color-text-dim;
+  }
+
+  &__status {
+    display: inline-flex;
+    padding: 2px 8px;
+    border-radius: $radius-pill;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    font-weight: 600;
+
+    &--emerald {
+      background-color: $color-accent-emerald-bg;
+      color: $color-accent-emerald;
+    }
+
+    &--sky {
+      background-color: $color-accent-sky-bg;
+      color: $color-accent-sky;
+    }
+
+    &--violet {
+      background-color: $color-accent-violet-bg;
+      color: $color-accent-violet;
+    }
+
+    &--crimson {
+      background-color: $color-accent-crimson-bg;
+      color: $color-accent-crimson;
+    }
+  }
+
+  &__agents {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-4;
+  }
+
+  &__agents-label {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__agents-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-3;
+  }
+
+  &__agent-chip {
+    padding: 6px $space-4;
+    border-radius: $radius-pill;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.03);
+    font-size: $font-size-xs;
+    font-weight: 500;
+    color: $color-text-secondary;
+  }
+}

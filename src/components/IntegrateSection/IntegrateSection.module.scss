@@ -1,0 +1,241 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.integrate {
+  @include section-padding($space-24, $space-16);
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__icon-tile {
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-xl;
+    @include flex-center;
+    margin-bottom: $space-6;
+    color: $color-accent-amber;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(251, 191, 36, 0.18),
+      rgba(12, 13, 16, 0.96) 70%
+    );
+    box-shadow: $shadow-glow-amber;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.25rem, 4.4vw, #{$font-size-4xl});
+    font-weight: 600;
+    line-height: $line-height-snug;
+    letter-spacing: -0.03em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-4;
+  }
+
+  &__title-accent {
+    @include text-gradient($gradient-amber-text);
+  }
+
+  &__subtitle {
+    max-width: 620px;
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+    margin-bottom: $space-10;
+  }
+
+  &__sdk-rail {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: $space-3;
+    overflow-x: auto;
+    padding: $space-2 $space-1 $space-4;
+    margin-bottom: $space-6;
+    border-bottom: 1px solid $color-border-subtle;
+    @include hide-scrollbar;
+
+    @include desktop {
+      justify-content: center;
+    }
+  }
+
+  &__sdk-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-2;
+    min-width: 62px;
+    padding: $space-2;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: $color-text-muted;
+    transition: color $transition-fast, transform $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+      transform: translateY(-2px);
+    }
+
+    &--active {
+      color: $color-text-primary;
+    }
+  }
+
+  &__sdk-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border-subtle;
+    background-color: $color-bg-surface;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    @include flex-center;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+  }
+
+  &__sdk-label {
+    font-size: $font-size-xs;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__code-window {
+    width: 100%;
+    max-width: 920px;
+    text-align: left;
+    overflow: hidden;
+    @include card-surface($radius-xl);
+    background-color: $color-bg-code;
+  }
+
+  &__code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-4;
+    padding: $space-3 $space-4;
+    border-bottom: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  &__frameworks {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    overflow-x: auto;
+    @include hide-scrollbar;
+  }
+
+  &__framework-tab {
+    padding: 5px $space-3;
+    border-radius: $radius-md;
+    border: 1px solid transparent;
+    background: transparent;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color $transition-fast, background-color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+
+    &--active {
+      padding: 5px $space-3;
+      border-radius: $radius-md;
+      font-size: $font-size-xs;
+      font-weight: 500;
+      color: $color-text-primary;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid $color-border-default;
+    }
+  }
+
+  &__copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px $space-3;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background: rgba(255, 255, 255, 0.03);
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+      border-color: $color-border-default;
+    }
+  }
+
+  &__code-body {
+    padding: $space-5 $space-4;
+    overflow-x: auto;
+  }
+
+  &__pre {
+    font-family: $font-mono;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: #e4e4e7;
+  }
+
+  &__code-line {
+    display: flex;
+    gap: $space-5;
+    white-space: pre;
+  }
+
+  &__line-num {
+    min-width: 20px;
+    text-align: right;
+    color: $color-text-dim;
+    user-select: none;
+  }
+
+  &__line-text {
+    color: #e4e4e7;
+  }
+
+  &__code-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: $space-6;
+    padding: $space-3 $space-5;
+    border-top: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.015);
+  }
+
+  &__footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: $color-text-muted;
+    font-size: $font-size-xs;
+    cursor: pointer;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+}
