@@ -11,6 +11,12 @@
   &__header {
     max-width: 580px;
     margin-bottom: $space-12;
+
+    @include mobile {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
   }
 
   &__title {

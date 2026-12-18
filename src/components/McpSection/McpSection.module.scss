@@ -37,10 +37,19 @@
     justify-content: center;
     gap: $space-3;
     margin-bottom: $space-12;
+
+    @include mobile {
+      flex-direction: column;
+      width: 100%;
+    }
   }
 
   &__primary-btn {
     @include glass-button;
+
+    @include mobile {
+      width: 100%;
+    }
   }
 
   &__endpoint-pill {
@@ -57,6 +66,11 @@
     font-size: $font-size-xs;
     cursor: pointer;
     transition: border-color $transition-fast, color $transition-fast;
+
+    @include mobile {
+      width: 100%;
+      justify-content: center;
+    }
 
     &:hover {
       border-color: $color-border-strong;
