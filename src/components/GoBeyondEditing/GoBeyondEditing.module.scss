@@ -1,0 +1,282 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.beyond {
+  @include section-padding($space-24, $space-16);
+
+  &__inner {
+    @include container;
+  }
+
+  &__header {
+    max-width: 580px;
+    margin-bottom: $space-12;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 4vw, #{$font-size-4xl});
+    font-weight: 600;
+    line-height: $line-height-snug;
+    letter-spacing: -0.03em;
+    @include text-gradient($gradient-heading);
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    font-size: $font-size-base;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-8;
+
+    @include tablet-down {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    @include card-surface($radius-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  &__preview {
+    padding: $space-6;
+    border-bottom: 1px solid $color-border-subtle;
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @include mobile {
+      padding: $space-4;
+    }
+  }
+
+  &__audience-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+  }
+
+  &__audience-title {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    color: $color-text-primary;
+  }
+
+  &__audience-count {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $color-text-muted;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: $space-2;
+    border-bottom: 1px solid $color-border-subtle;
+    padding-bottom: $space-2;
+    overflow-x: auto;
+    @include hide-scrollbar;
+  }
+
+  &__tab {
+    padding: 4px $space-2;
+    border: none;
+    background: transparent;
+    color: $color-text-muted;
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &--active {
+      color: $color-text-primary;
+      border-bottom: 1px solid $color-text-primary;
+    }
+  }
+
+  &__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  &__contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__contact-name {
+    font-size: $font-size-xs;
+    font-weight: 500;
+    color: $color-text-primary;
+  }
+
+  &__contact-email {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $color-text-muted;
+  }
+
+  &__contact-plan {
+    padding: 2px 8px;
+    border-radius: $radius-pill;
+    background-color: rgba(255, 255, 255, 0.06);
+    font-size: 0.7rem;
+    color: $color-text-secondary;
+  }
+
+  &__contact-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+  }
+
+  &__mini-stat {
+    padding: $space-4;
+    border-radius: $radius-md;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    span {
+      font-size: $font-size-xs;
+      color: $color-text-muted;
+    }
+
+    strong {
+      font-family: $font-display;
+      font-size: $font-size-2xl;
+      color: $color-accent-emerald;
+    }
+  }
+
+  &__metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-4;
+    height: 100%;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__metric-box {
+    padding: $space-5;
+    border-radius: $radius-lg;
+    border: 1px solid $color-border-subtle;
+    background-color: rgba(255, 255, 255, 0.02);
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    &--emerald {
+      border-color: rgba(16, 185, 129, 0.28);
+      background: radial-gradient(
+        circle at 50% 0%,
+        rgba(16, 185, 129, 0.16),
+        rgba(10, 12, 14, 0.96) 75%
+      );
+    }
+  }
+
+  &__metric-label {
+    font-family: $font-mono;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+  }
+
+  &__metric-value {
+    font-family: $font-display;
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    color: $color-text-primary;
+  }
+
+  &__metric-sub {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    margin-bottom: $space-4;
+  }
+
+  &__bars {
+    margin-top: auto;
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+
+    span {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 185, 129, 0.85) 0%,
+        rgba(16, 185, 129, 0.12) 100%
+      );
+    }
+  }
+
+  &__card-body {
+    padding: $space-6;
+
+    @include mobile {
+      padding: $space-5 $space-4;
+    }
+  }
+
+  &__card-title {
+    font-family: $font-display;
+    font-size: $font-size-xl;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  &__card-desc {
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+    margin-bottom: $space-4;
+  }
+
+  &__card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-secondary;
+
+    &:hover {
+      color: $color-text-primary;
+    }
+  }
+}

@@ -5,6 +5,9 @@ import { LogoCloud } from './components/LogoCloud';
 import { IntegrateSection } from './components/IntegrateSection';
 import { DeveloperExperience } from './components/DeveloperExperience';
 import { McpSection } from './components/McpSection';
+import { VisualEditor } from './components/VisualEditor';
+import { GoBeyondEditing } from './components/GoBeyondEditing';
+import { ReactEmailSection } from './components/ReactEmailSection';
 import { AuthModal } from './components/AuthModal';
 
 function App() {
@@ -19,6 +22,9 @@ function App() {
         <IntegrateSection />
         <DeveloperExperience />
         <McpSection onOpenAuth={setAuthMode} />
+        <VisualEditor />
+        <GoBeyondEditing />
+        <ReactEmailSection onOpenAuth={setAuthMode} />
       </main>
       <AuthModal
         mode={authMode}
