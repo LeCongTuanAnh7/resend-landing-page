@@ -61,7 +61,7 @@ export function HeroCube() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.05;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -73,15 +73,15 @@ export function HeroCube() {
     envRenderTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envRenderTarget.texture;
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(5, 7, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xcbd5e1, 1.5);
+    const rimLight = new THREE.DirectionalLight(0xcbd5e1, 1.1);
     rimLight.position.set(-6, 3, -5);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0x94a3b8, 0.65);
+    const fillLight = new THREE.DirectionalLight(0x94a3b8, 0.45);
     fillLight.position.set(0, -6, 4);
     scene.add(fillLight);
 
@@ -97,12 +97,12 @@ export function HeroCube() {
 
     geometry = new RoundedBoxGeometry(0.92, 0.92, 0.92, 4, 0.12);
     material = new THREE.MeshPhysicalMaterial({
-      color: 0x0b0c10,
-      metalness: 0.88,
-      roughness: 0.16,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      envMapIntensity: 1.35,
+      color: 0x050507,
+      metalness: 0.92,
+      roughness: 0.22,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.14,
+      envMapIntensity: 0.55,
     });
 
     const cubies = [];

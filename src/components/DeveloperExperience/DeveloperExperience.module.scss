@@ -33,6 +33,11 @@
     font-size: $font-size-base;
     line-height: $line-height-relaxed;
     color: $color-text-secondary;
+
+    em {
+      font-style: italic;
+      color: $color-text-primary;
+    }
   }
 
   &__grid {
@@ -46,52 +51,64 @@
   }
 
   &__card {
-    @include card-surface($radius-xl);
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border-radius: $radius-xl;
+    background-color: #030304;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom-color: transparent;
     overflow: hidden;
   }
 
   &__preview {
-    padding: $space-6;
-    border-bottom: 1px solid $color-border-subtle;
+    padding: $space-8 $space-6 $space-6;
     min-height: 290px;
     display: flex;
     flex-direction: column;
-    gap: $space-4;
+    align-items: center;
+    gap: $space-6;
     background: radial-gradient(
-      85% 75% at 50% 0%,
-      rgba(255, 255, 255, 0.04) 0%,
+      85% 65% at 50% 0%,
+      rgba(255, 255, 255, 0.035) 0%,
       rgba(0, 0, 0, 0) 100%
     );
 
     @include mobile {
-      padding: $space-4;
+      padding: $space-5 $space-4;
     }
   }
 
-  &__controls {
+  &__pill-bar {
+    width: 100%;
+    max-width: 410px;
     display: flex;
     align-items: center;
-    gap: $space-3;
-
-    @include mobile {
-      flex-direction: column;
-      align-items: stretch;
-    }
+    gap: $space-2;
+    padding: 6px 6px 6px 10px;
+    border-radius: $radius-lg;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #0b0c0f;
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85);
   }
 
   &__select {
     flex: 1;
-    height: 40px;
-    padding: 0 $space-3;
-    border-radius: $radius-md;
-    border: 1px solid $color-border-default;
-    background-color: #0e1014;
+    min-width: 0;
+    height: 32px;
+    border: none;
+    background-color: transparent;
     color: $color-text-primary;
-    font-size: $font-size-xs;
+    font-family: $font-mono;
+    font-size: 0.76rem;
     outline: none;
+    cursor: pointer;
+
+    option {
+      background-color: #0b0c0f;
+      color: $color-text-primary;
+    }
   }
 
   &__send-btn {
@@ -99,56 +116,47 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 40px;
-    padding: 0 $space-4;
+    height: 32px;
+    padding: 0 $space-3;
     border-radius: $radius-md;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background-color: rgba(255, 255, 255, 0.92);
-    color: $color-text-inverse;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: $color-text-primary;
     font-size: $font-size-xs;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color $transition-fast;
+    flex-shrink: 0;
+    transition: background-color $transition-fast, border-color $transition-fast;
 
     &:hover {
-      background-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
     }
   }
 
   &__logs {
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: $space-2;
+    mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
   }
 
   &__log-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $space-3;
     padding: $space-2 $space-3;
-    border-radius: $radius-md;
-    border: 1px solid $color-border-subtle;
-    background-color: rgba(0, 0, 0, 0.55);
     font-family: $font-mono;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
+    text-align: center;
     overflow: hidden;
   }
 
   &__log-code {
-    flex: 1;
     color: $color-text-secondary;
-    overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  &__log-time {
-    color: $color-text-dim;
-    flex-shrink: 0;
-  }
-
   &__webhook-bar {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -157,20 +165,20 @@
 
   &__webhook-heading {
     font-family: $font-mono;
-    font-size: $font-size-xs;
-    color: $color-text-muted;
+    font-size: 0.72rem;
+    color: $color-text-dim;
   }
 
   &__sim-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px $space-3;
+    padding: 4px $space-3;
     border-radius: $radius-pill;
-    border: 1px solid $color-border-default;
-    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid $color-border-subtle;
+    background: rgba(255, 255, 255, 0.03);
     color: $color-text-secondary;
-    font-size: $font-size-xs;
+    font-size: 0.72rem;
     cursor: pointer;
     transition: color $transition-fast, border-color $transition-fast;
 
@@ -181,69 +189,112 @@
   }
 
   &__timeline {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: $space-2;
-    max-height: 224px;
+    gap: $space-3;
+    max-height: 220px;
     overflow: hidden;
-    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 66%, transparent 100%);
+  }
+
+  &__timeline-row {
+    display: flex;
+    align-items: stretch;
+    gap: $space-3;
+  }
+
+  &__timeline-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  &__node {
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-md;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #090a0d;
+    @include flex-center;
+    flex-shrink: 0;
+
+    &--emerald {
+      color: $color-accent-emerald;
+    }
+
+    &--crimson {
+      color: $color-accent-crimson;
+    }
+
+    &--amber {
+      color: $color-accent-amber;
+    }
+
+    &--sky {
+      color: $color-accent-sky;
+    }
+
+    &--violet {
+      color: $color-accent-violet;
+    }
+  }
+
+  &__connector {
+    width: 1px;
+    flex: 1;
+    min-height: 18px;
+    background-color: rgba(255, 255, 255, 0.08);
   }
 
   &__event-card {
-    padding: $space-3;
-    border-radius: $radius-md;
-    border: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.025);
+    flex: 1;
+    min-width: 0;
+    padding-bottom: $space-2;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
   &__event-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: $space-3;
   }
 
   &__event-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-family: $font-mono;
-    font-size: 0.7rem;
-    color: $color-text-dim;
+    font-size: 0.72rem;
+    color: $color-text-muted;
   }
 
-  &__event-meta {
+  &__event-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: $space-2;
-    font-size: $font-size-xs;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: $color-text-muted;
   }
 
   &__chip {
     padding: 2px 8px;
     border-radius: $radius-sm;
-    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.04);
     color: $color-text-primary;
-    font-family: $font-mono;
-    font-size: 0.72rem;
-  }
-
-  &__event-subject {
-    color: $color-text-secondary;
-  }
-
-  &__event-device {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem;
-    color: $color-text-muted;
+    font-size: 0.73rem;
   }
 
   &__pill {
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: $radius-pill;
     font-family: $font-mono;
     font-size: 0.7rem;
@@ -278,6 +329,7 @@
 
   &__card-body {
     padding: $space-6;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
 
     @include mobile {
       padding: $space-5 $space-4;
@@ -304,11 +356,11 @@
     gap: 4px;
     font-size: $font-size-sm;
     font-weight: 500;
-    color: $color-text-secondary;
-    transition: color $transition-fast;
+    color: $color-text-primary;
+    transition: opacity $transition-fast;
 
     &:hover {
-      color: $color-text-primary;
+      opacity: 0.75;
     }
   }
 }

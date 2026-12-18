@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bot, Check, ChevronRight, Copy, Terminal } from 'lucide-react';
+import { Bot, Check, ChevronRight, Copy, Mail } from 'lucide-react';
 import { MCP_AGENTS, MCP_EMAILS } from '../../data/landingData';
 import styles from './McpSection.module.scss';
 
@@ -24,7 +24,11 @@ export function McpSection({ onOpenAuth }) {
   return (
     <section id="mcp" className={styles.mcp}>
       <div className={styles['mcp__inner']}>
-        <h2 className={styles['mcp__title']}>Full email control through MCP</h2>
+        <h2 className={styles['mcp__title']}>
+          Full email control
+          <br />
+          through MCP
+        </h2>
         <p className={styles['mcp__subtitle']}>
           Connect any MCP client to Resend and let your agents manage your
           account.
@@ -63,7 +67,23 @@ export function McpSection({ onOpenAuth }) {
                 <span />
               </div>
               <span className={styles['mcp__window-title']}>
-                <Terminal size={13} />
+                <svg
+                  width="18"
+                  height="14"
+                  viewBox="0 0 18 14"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="1" width="12" height="9" rx="1" fill="#71717a" />
+                  <rect x="1" y="4" width="2" height="4" fill="#71717a" />
+                  <rect x="15" y="4" width="2" height="4" fill="#71717a" />
+                  <rect x="5" y="4" width="2" height="2" fill="#09090b" />
+                  <rect x="11" y="4" width="2" height="2" fill="#09090b" />
+                  <rect x="4" y="10" width="2" height="3" fill="#71717a" />
+                  <rect x="7" y="10" width="2" height="3" fill="#71717a" />
+                  <rect x="10" y="10" width="2" height="3" fill="#71717a" />
+                  <rect x="13" y="10" width="2" height="3" fill="#71717a" />
+                </svg>
                 <span>Claude Code</span>
               </span>
             </div>
@@ -99,7 +119,14 @@ export function McpSection({ onOpenAuth }) {
 
           <div className={styles['mcp__window']}>
             <div className={styles['mcp__window-bar']}>
-              <span className={styles['mcp__window-heading']}>Emails</span>
+              <div className={styles['mcp__window-left']}>
+                <div className={styles['mcp__window-dots']} aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <span className={styles['mcp__window-heading']}>Emails</span>
+              </div>
               <div className={styles['mcp__toggle']} role="tablist">
                 <button
                   type="button"
@@ -139,7 +166,16 @@ export function McpSection({ onOpenAuth }) {
                 <tbody>
                   {rows.map((row) => (
                     <tr key={`${tab}-${row.to}`}>
-                      <td className={styles['mcp__cell-mono']}>{row.to}</td>
+                      <td>
+                        <span className={styles['mcp__recipient']}>
+                          <span className={styles['mcp__mail-badge']}>
+                            <Mail size={11} />
+                          </span>
+                          <span className={styles['mcp__cell-mono']}>
+                            {row.to}
+                          </span>
+                        </span>
+                      </td>
                       <td>
                         <span
                           className={`${styles['mcp__status']} ${

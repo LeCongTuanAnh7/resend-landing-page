@@ -2,11 +2,38 @@
 @use '../../styles/mixins' as *;
 
 .featured-quote {
-  @include section-padding($space-20, $space-12);
+  position: relative;
+  @include section-padding($space-24, $space-16);
+
+  &__glow {
+    position: relative;
+    height: 1px;
+    max-width: 720px;
+    margin: 0 auto $space-12;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.14) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      max-width: 90%;
+      height: 100px;
+      background: $gradient-spotlight;
+      pointer-events: none;
+    }
+  }
 
   &__inner {
     @include container;
-    max-width: 780px;
+    max-width: 760px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -14,26 +41,26 @@
   }
 
   &__badge {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     @include flex-center;
     margin-bottom: $space-8;
-    border: 1px solid $color-border-default;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     background: radial-gradient(
       circle at 50% 0%,
-      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.12),
       rgba(10, 11, 14, 0.96) 72%
     );
     color: $color-text-primary;
-    box-shadow: 0 0 40px -10px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 40px -10px rgba(255, 255, 255, 0.2);
   }
 
   &__text {
     font-family: $font-display;
-    font-size: clamp(1.4rem, 2.8vw, #{$font-size-2xl});
+    font-size: clamp(1.35rem, 2.6vw, 1.75rem);
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.48;
     letter-spacing: -0.02em;
     @include text-gradient($gradient-heading);
     margin-bottom: $space-8;
@@ -46,12 +73,12 @@
   }
 
   &__avatar {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     border: 1px solid $color-border-default;
     background: linear-gradient(135deg, #27272a, #09090b);
-    font-size: $font-size-xs;
+    font-size: 0.7rem;
     font-weight: 600;
     color: $color-text-primary;
     @include flex-center;
@@ -64,13 +91,13 @@
   }
 
   &__name {
-    font-size: $font-size-sm;
+    font-size: $font-size-xs;
     font-weight: 600;
     color: $color-text-primary;
   }
 
   &__role {
-    font-size: $font-size-xs;
+    font-size: 0.72rem;
     color: $color-text-muted;
   }
 }

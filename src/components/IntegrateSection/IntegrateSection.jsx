@@ -5,6 +5,7 @@ import {
   SDK_CODE_SNIPPETS,
   SDK_LIST,
 } from '../../data/landingData';
+import { highlightCodeLine } from '../../utils/syntaxHighlight';
 import styles from './IntegrateSection.module.scss';
 
 export function IntegrateSection() {
@@ -33,7 +34,9 @@ export function IntegrateSection() {
     <section id="integrate" className={styles.integrate}>
       <div className={styles['integrate__inner']}>
         <div className={styles['integrate__icon-tile']} aria-hidden="true">
-          <Mail size={26} />
+          <div className={styles['integrate__icon-frame']}>
+            <Mail size={34} strokeWidth={1.6} />
+          </div>
         </div>
 
         <h2 className={styles['integrate__title']}>
@@ -70,9 +73,9 @@ export function IntegrateSection() {
                   style={
                     isActive
                       ? {
-                          borderColor: sdk.accent,
+                          borderColor: `${sdk.accent}88`,
                           color: sdk.accent,
-                          boxShadow: `0 0 18px -4px ${sdk.accent}`,
+                          boxShadow: `0 0 22px -6px ${sdk.accent}`,
                         }
                       : undefined
                   }
@@ -132,7 +135,7 @@ export function IntegrateSection() {
                       {index + 1}
                     </span>
                     <span className={styles['integrate__line-text']}>
-                      {line || ' '}
+                      {highlightCodeLine(line)}
                     </span>
                   </span>
                 ))}

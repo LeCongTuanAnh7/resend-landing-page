@@ -56,37 +56,32 @@
   }
 
   &__card {
-    width: 340px;
+    width: 360px;
     flex-shrink: 0;
     padding: $space-6;
-    @include card-surface($radius-xl);
+    border-radius: $radius-xl;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom-color: transparent;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.025) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: $space-5;
+    gap: $space-6;
 
     @include mobile {
-      width: 286px;
+      width: 296px;
       padding: $space-5;
     }
-  }
-
-  &__company {
-    display: inline-flex;
-    align-self: flex-start;
-    padding: 3px 10px;
-    border-radius: $radius-pill;
-    border: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.03);
-    font-family: $font-mono;
-    font-size: 0.72rem;
-    color: $color-text-secondary;
   }
 
   &__quote {
     font-size: $font-size-sm;
     line-height: $line-height-relaxed;
-    color: $color-text-primary;
+    color: $color-text-secondary;
   }
 
   &__author {
@@ -95,14 +90,32 @@
     gap: $space-3;
   }
 
-  &__avatar {
-    width: 34px;
-    height: 34px;
+  &__avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  &__company-dot {
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    border: 1px solid $color-border-default;
-    background-color: #14161a;
+    color: #09090b;
     font-size: 0.72rem;
+    font-weight: 800;
+    @include flex-center;
+    border: 2px solid #000000;
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    margin-left: -8px;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    background-color: #181a20;
+    font-size: 0.68rem;
     font-weight: 600;
+    color: $color-text-primary;
     @include flex-center;
   }
 

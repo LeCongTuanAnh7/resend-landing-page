@@ -20,7 +20,30 @@ export function Navbar({ onOpenAuth }) {
           className={styles['navbar__brand']}
           aria-label="Resend home"
         >
-          <span className={styles['navbar__brand-text']}>Resend</span>
+          <svg
+            width="82"
+            height="20"
+            viewBox="0 0 96 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 4.5H11.5C14.7 4.5 16.6 6.2 16.6 8.9C16.6 11.2 15.1 12.8 12.8 13.2L17 19.5H13.4L9.7 13.7H6.2V19.5H3V4.5ZM6.2 11.1H11.1C12.5 11.1 13.4 10.3 13.4 9C13.4 7.7 12.5 7 11.1 7H6.2V11.1Z"
+              fill="currentColor"
+            />
+            <line x1="1" y1="13" x2="10" y2="4" stroke="#000000" strokeWidth="1.4" />
+            <text
+              x="18.5"
+              y="19.3"
+              fill="currentColor"
+              fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+              fontSize="16.5"
+              fontWeight="700"
+              letterSpacing="-0.5"
+            >
+              esend
+            </text>
+          </svg>
         </a>
 
         <nav className={styles['navbar__nav']} aria-label="Primary navigation">

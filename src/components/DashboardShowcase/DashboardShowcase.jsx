@@ -1,7 +1,22 @@
 import React, { useState } from 'react';
-import { BarChart3, CheckCircle2, Globe, Mail, ShieldCheck, Users } from 'lucide-react';
+import {
+  BarChart3,
+  CheckCircle2,
+  Globe,
+  Mail,
+  MessageSquare,
+  Radio,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import { DASHBOARD_TABS } from '../../data/landingData';
 import styles from './DashboardShowcase.module.scss';
+
+function TabIcon({ id }) {
+  if (id === 'analytics') return <BarChart3 size={15} />;
+  if (id === 'visibility') return <Mail size={15} />;
+  return <Globe size={15} />;
+}
 
 export function DashboardShowcase() {
   const [activeTab, setActiveTab] = useState('analytics');
@@ -10,7 +25,9 @@ export function DashboardShowcase() {
     <section id="dashboard" className={styles.dashboard}>
       <div className={styles['dashboard__inner']}>
         <div className={styles['dashboard__icon-tile']} aria-hidden="true">
-          <Globe size={26} />
+          <div className={styles['dashboard__globe-ring']}>
+            <Globe size={38} strokeWidth={1.35} />
+          </div>
         </div>
 
         <h2 className={styles['dashboard__title']}>Everything in your control</h2>
@@ -34,11 +51,11 @@ export function DashboardShowcase() {
                   isActive ? styles['dashboard__tab-card--active'] : ''
                 }`}
               >
+                <span className={styles['dashboard__tab-icon']}>
+                  <TabIcon id={tab.id} />
+                </span>
                 <span className={styles['dashboard__tab-title']}>
                   {tab.title}
-                </span>
-                <span className={styles['dashboard__tab-desc']}>
-                  {tab.desc}
                 </span>
               </button>
             );
@@ -48,8 +65,9 @@ export function DashboardShowcase() {
         <div className={styles['dashboard__panel']} role="tabpanel">
           <aside className={styles['dashboard__sidebar']}>
             <div className={styles['dashboard__workspace']}>
-              <span className={styles['dashboard__workspace-dot']} />
-              <span>Resend Pro</span>
+              <span className={styles['dashboard__workspace-dot']}>R</span>
+              <span>Resend</span>
+              <span className={styles['dashboard__workspace-pro']}>Pro</span>
             </div>
             <ul className={styles['dashboard__nav']}>
               <li
@@ -62,6 +80,14 @@ export function DashboardShowcase() {
                 <Mail size={14} />
                 <span>Emails</span>
               </li>
+              <li className={styles['dashboard__nav-item']}>
+                <Radio size={14} />
+                <span>Broadcasts</span>
+              </li>
+              <li className={styles['dashboard__nav-item']}>
+                <Users size={14} />
+                <span>Audiences</span>
+              </li>
               <li
                 className={`${styles['dashboard__nav-item']} ${
                   activeTab === 'analytics'
@@ -71,10 +97,6 @@ export function DashboardShowcase() {
               >
                 <BarChart3 size={14} />
                 <span>Metrics</span>
-              </li>
-              <li className={styles['dashboard__nav-item']}>
-                <Users size={14} />
-                <span>Audiences</span>
               </li>
               <li
                 className={`${styles['dashboard__nav-item']} ${
@@ -87,9 +109,32 @@ export function DashboardShowcase() {
                 <span>Domains</span>
               </li>
             </ul>
+
+            <div className={styles['dashboard__user-row']}>
+              <span className={styles['dashboard__user-avatar']}>Y</span>
+              <span className={styles['dashboard__user-email']}>
+                you@domain....
+              </span>
+            </div>
           </aside>
 
           <div className={styles['dashboard__content']}>
+            <div className={styles['dashboard__topbar']}>
+              <h3 className={styles['dashboard__panel-title']}>
+                {activeTab === 'analytics' && 'Metrics'}
+                {activeTab === 'visibility' && 'Emails'}
+                {activeTab === 'authentication' && 'Domains'}
+              </h3>
+              <div className={styles['dashboard__topbar-links']}>
+                <span>Help</span>
+                <span>Docs</span>
+                <span className={styles['dashboard__feedback-btn']}>
+                  <MessageSquare size={12} />
+                  <span>Feedback</span>
+                </span>
+              </div>
+            </div>
+
             {activeTab === 'analytics' && (
               <>
                 <div className={styles['dashboard__kpi-row']}>
@@ -120,34 +165,49 @@ export function DashboardShowcase() {
                       +12.4%
                     </span>
                   </div>
-                  <svg
-                    viewBox="0 0 600 130"
-                    className={styles['dashboard__svg']}
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient
-                        id="emeraldArea"
+                  <div className={styles['dashboard__chart-area']}>
+                    <svg
+                      viewBox="0 0 600 130"
+                      className={styles['dashboard__svg']}
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="emeraldArea"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop offset="0%" stopColor="#10b981" stopOpacity="0.28" />
+                          <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      <line
                         x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
-                        <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
-                        <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0,105 C60,92 100,88 150,74 C210,58 250,78 310,52 C370,26 430,44 490,22 C540,8 575,18 600,12 L600,130 L0,130 Z"
-                      fill="url(#emeraldArea)"
-                    />
-                    <path
-                      d="M0,105 C60,92 100,88 150,74 C210,58 250,78 310,52 C370,26 430,44 490,22 C540,8 575,18 600,12"
-                      fill="none"
-                      stroke="#10b981"
-                      strokeWidth="2.5"
-                    />
-                  </svg>
+                        y1="72"
+                        x2="600"
+                        y2="72"
+                        stroke="rgba(255,255,255,0.08)"
+                        strokeDasharray="3 4"
+                      />
+                      <path
+                        d="M0,74 L110,82 L240,60 L340,42 L440,56 L545,20 L600,52 L600,130 L0,130 Z"
+                        fill="url(#emeraldArea)"
+                      />
+                      <path
+                        d="M0,74 L110,82 L240,60 L340,42 L440,56 L545,20 L600,52"
+                        fill="none"
+                        stroke="#22c55e"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                    <div className={styles['dashboard__y-axis']} aria-hidden="true">
+                      <span>4.5k</span>
+                      <span>3k</span>
+                      <span>2k</span>
+                    </div>
+                  </div>
                 </div>
               </>
             )}

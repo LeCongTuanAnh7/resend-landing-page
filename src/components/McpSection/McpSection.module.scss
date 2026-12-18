@@ -101,7 +101,7 @@
 
   &__window {
     @include card-surface($radius-xl);
-    background-color: $color-bg-code;
+    background-color: #040406;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -113,7 +113,13 @@
     justify-content: space-between;
     padding: $space-3 $space-4;
     border-bottom: 1px solid $color-border-subtle;
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 255, 255, 0.015);
+  }
+
+  &__window-left {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
   }
 
   &__window-dots {
@@ -122,17 +128,18 @@
     gap: 6px;
 
     span {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: transparent;
     }
   }
 
   &__window-title {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     font-family: $font-mono;
     font-size: $font-size-xs;
     color: $color-text-secondary;
@@ -253,6 +260,23 @@
       color: $color-text-muted;
       font-weight: 500;
     }
+  }
+
+  &__recipient {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__mail-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: $color-accent-sky;
+    @include flex-center;
+    flex-shrink: 0;
   }
 
   &__cell-mono {
